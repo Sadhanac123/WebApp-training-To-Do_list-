@@ -120,3 +120,24 @@ for (const task of sampleTasks) {
     tasks.push(task);
 }
 reorderTasks(); // a
+
+import axios from "https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js";
+
+const taskInput = document.getElementById("taskInput");
+const currentTimeEl = document.getElementById("currentTime");
+
+// Fetch current time from WorldTimeAPI
+async function updateTime() {
+  try {
+    const res = await axios.get("https://worldtimeapi.org/api/timezone/America/New_York");
+    const time = new Date(res.data.datetime).toLocaleString();
+    currentTimeEl.textContent = time;
+  } catch (error) {
+    currentTimeEl.textContent = "Unable to fetch time";
+    console.error("Error fetching time:", error);
+  }
+}
+
+// Call updateTime once and then refresh every 60 seconds
+updateTime();
+setInterval(updateTime, 60000);
